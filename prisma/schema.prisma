@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model SurveyResponse {
+  id              String   @id @default(cuid())
+  teamSize        String?
+  currentTools    Json?
+  topDislikes     Json?
+  primaryChannel  String?
+  smsCriticality  String?
+  smsFailureFreq  String?
+  replyToAck      String?
+  mustHaves       Json?
+  monitoringTools Json?
+  fairPrice       String?
+  billingModel    String?
+  betaInterest    String?
+  name            String?
+  workEmail       String?
+  whatsappPhone   String?
+  createdAt       DateTime @default(now())
+}
